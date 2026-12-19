@@ -7,7 +7,6 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
   
 - **Author**: Mu Jin Kim (B.S. student @ Kyungpook National University, Department of Biotechnology)
 - **Contact**: radishj24@gmail.com
-- **Git Strategy**: Managed under GitFlow branching model
 > Successor to [RADmetrics]
 ---
 ## Key Features
