@@ -1,10 +1,10 @@
 # RADecoy
 **LIGHT & FAST Decoy Generator Theoretically Based on Protein Torsion Angles**
+> *Successor to [RADmetrics]
+
 `RADecoy` is a lightweight, high-throughput protein conformational decoy generator built on pure NumPy and Biotite.
 Designed for machine learning data augmentation and structural benchmarking.
 it generates biophysically plausible decoys without heavy molecular dynamics (MD) or force-field overhead.
-# RADmetrics
-Benchmarking protein structural evaluation metrics, only backbone atoms & alphacarbon (**RMSD**, **lDDT**, **TM-score**)
 
 - **Author**: Mu Jin Kim (B.S. student @ Kyungpook National University, Department of Biotechnology)
 - **Contact**: radishj24@gmail.com
