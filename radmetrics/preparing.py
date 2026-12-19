@@ -1,24 +1,20 @@
-import biotite.structure.io.pdbx as pdbx    # 읽어오기     
 import biotite.structure as struc
-import torch                                # 텐서 변환, 노이즈 생성용 
+import numpy as np
 
+_RNG = np.random.default_rng()
 
-# Gaussian noise - Cartesian
-def noise_gaussian(bb_atoms: struc.AtomArray, sigma: float) -> struc.AtomArray:
+def noise_gaussian(atoms: struc.AtomArray, sigma: float = 0.04) -> struc.AtomArray:
+    if sigma <= 0:
+        raise ValueError(f"Sigma must be a positive value, got {sigma}.")
+    
+    pre = atoms.copy()
+    bb_mask = struc.filter_peptide_backbone(pre)
 
-    pre = bb_atoms.copy()
-
-    bb_coord = struc.coord(pre)
-    bb_tensor = torch.tensor(bb_coord)
-
-    noise = torch.randn_like(bb_tensor) * sigma
-    noise_coord = bb_tensor + noise
-    noise_coord = noise_coord.detach().cpu().numpy()
-
-    struc.coord(pre)[:] = noise_coord
+    idx = np.count_nonzero(bb_mask)
+    noise = _RNG.normal(size=(idx, 3), scale=sigma)
+    pre.coord[bb_mask] += noise
 
     return pre
-
 
 # Global Perturbation - Torsion Angle
 def noise_global_torsion(bb_atoms: struc.AtomArray, angle: float) -> struc.AtomArray:
@@ -55,7 +51,6 @@ def noise_global_torsion(bb_atoms: struc.AtomArray, angle: float) -> struc.AtomA
         struc.coord(pre[i+2:])[:] = struc.coord(downstream)
 
     return pre
-
 
 # Local Extreme Perturbation - Torsion Angle
 def noise_local_torsion(bb_atoms: struc.AtomArray, torsion: float) -> struc.AtomArray:

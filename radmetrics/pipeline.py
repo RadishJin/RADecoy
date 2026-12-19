@@ -1,13 +1,15 @@
-from .io import bb_parser, ca_parser, load_structure
-from .decoy import noise_gaussian, noise_global_torsion, noise_local_torsion
-from .metrics import calc_metrics
-
-from collections import defaultdict
-import biotite.structure as struc
-from math import pi
-import numpy as np
 import random
+from collections import defaultdict
+from math import pi
+
+import biotite.structure as struc
+import numpy as np
 import pandas as pd
+
+from decoy import noise_gaussian, noise_global_torsion, noise_local_torsion
+from io import bb_parser, ca_parser, load_structure
+from metrics import calc_metrics
+
 
 def run_pipeline():
 

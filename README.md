@@ -1,5 +1,6 @@
-# RADmetrics
 
+
+# RADmetrics
 Benchmarking protein structural evaluation metrics, only backbone atoms & alphacarbon (**RMSD**, **lDDT**, **TM-score**)
 
 - **Author**: Mu Jin Kim (B.S. student @ Kyungpook National University, Department of Biotechnology)
@@ -23,7 +24,7 @@ Benchmarking protein structural evaluation metrics, only backbone atoms & alphac
 ## Directory Structure
 
 ```text
-RADetector/
+RADmetrics/
 ├── radmetrics/  
 │   ├── decoy/  
 │   │   ├── __init__.py
@@ -75,19 +76,6 @@ RADetector/
 * **Antibody**: `5DK3` (Pembrolizumab Fab)
 
 ---
-
-## Result & Review
-
-### Limitations
-
-1. **타깃 분류 의미 퇴색**: 기존 계획은 Target 특성을 고려한 노이즈 주입이었으나, 모든 대상에 모든 노이즈 타입을 주어 Decoy 수를 늘림. Decoy 다양성 측면에서는 성공적이었으나 Rigid / Non-rigid 구분 의미가 옅어짐.
-2. **Lever-Arm Effect**: Global Torsion Angle에 Gaussian Noise를 주입하면서 Lever-arm effect가 발생함. 이로 인해 RMSD, lDDT, TM-score 산출값이 모두 폭발적인 비정상치를 보임.
-3. **물리학적 타당성 부족**: Decoy가 수학적 맥락만 고려되어 생성됨. 이에 따라 물리학적으로 형성이 불가능한 구조가 대부분을 차지함.
-4. **확장성 및 성능 병목**: 일부 하드코딩된 로직과 무거운 반복문이 산재하여, 대용량 데이터로의 확장성이 떨어짐.
-5. **구조 표현범위 축소**: NSAA(Non-Standard Amino Acid)까지 고려한 All-Atom 설계를 추진했으나, 확장성과 연산 편의성 간 타협으로 Backbone 및 $\text{C}\alpha$ 수준으로 축소됨.
-6. **Multi-Chain Perturbation의 한계**: Multi-chain (`5DK3`) local perturbation decoy 생성 시 4개 체인 중 임의의 1개 체인 중심부에만 변형을 가함. 결과적으로 체인 간 Intermolecular force를 예측/평가하는 데이터셋으로 활용하기에 유의미한 Question data가 되지 못함.
-7. **이식성 검증 미비**: 실행용 Bash script 내 Interpreter 설정이 다른 사용자 환경에서도 에러 없이 작동하는지 검증할 수 있는 테스트 체계가 부족함.
-8. **단일 책임 원칙(SRP) 위배**: Python 파일 내 모듈화 미흡. (예: `eval.py`에서 Metric 계산과 Pandas DataFrame 가공 작업을 동시에 수행함)
 
 ### Potential Improvements
 
