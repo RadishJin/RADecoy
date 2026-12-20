@@ -6,5 +6,6 @@ class DataError(PError):
 
 class NotAvailError(PError):
     pass
-class StericClashError(NotAvailError):
+
+class StericClashError(PError):
     pass

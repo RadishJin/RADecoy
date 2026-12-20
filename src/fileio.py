@@ -1,17 +1,20 @@
 import gzip
+from pathlib import Path
 
 from biotite.structure import AtomArray
 from biotite.structure.io import pdbx
 
 
-def load_atom(file_path : str) -> AtomArray:
-
-    with gzip.open(file_path, "rt", encoding = "utf-8") as f:
+def load_atom(file_path: Path) -> AtomArray:
+    with gzip.open(file_path, "rt", encoding="utf-8") as f:
         raw = pdbx.CIFFile.read(f)
 
-    return pdbx.get_structure(raw, model= 1)
+    return pdbx.get_structure(raw, model=1)
 
-def save_atom(atoms: AtomArray, filepath: str) -> None:
+
+def save_atom(atoms: AtomArray, filepath: Path) -> None:
+    filepath.parent.mkdir(parents=True, exist_ok=True)
+
     cif_file = pdbx.CIFFile()
     pdbx.set_structure(cif_file, atoms, data_block="decoy")
 

@@ -5,14 +5,14 @@ import biotite.structure as struc
 from biotite.structure import AtomArray, segments
 from numpy import ndarray
 
-from calc import (
+from src.calc import (
     apply_global_torsion,
     apply_local_torsion,
     calc_metrics,
     check_steric_clash,
     noise_gaussian,
 )
-from exceptions import DataError
+from src.exceptions import DataError
 
 
 @dataclass(slots=True)

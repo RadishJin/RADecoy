@@ -13,3 +13,7 @@ biotite = "2.0.*"
 numpy = ">=2.3.5,<3"
 pandas = ">=3.0.6,<4"
 textual = ">=8.2.8,<9"
+
+[activation.env]
+PYTHONPATH = "$PIXI_PROJECT_ROOT"
+

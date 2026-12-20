@@ -4,7 +4,7 @@ import biotite.structure as struc
 import numpy as np
 from biotite.structure import AtomArray, segments
 
-from exceptions import DataError, NotAvailError, StericClashError
+from src.exceptions import DataError, NotAvailError, StericClashError
 
 _RNG = np.random.default_rng()
 
@@ -91,8 +91,6 @@ def calc_metrics(ans: struc.AtomArray, decoy: struc.AtomArray, ca_mask: np.ndarr
 
 def apply_global_torsion(atoms : AtomArray, bb_mask: np.ndarray, sigma_deg: float) -> None:
     bb_atoms = atoms[bb_mask]
-    if sigma_deg <= 0:
-        raise DataError("sigma must be positive")
     sigma_rad = np.deg2rad(sigma_deg)
     coords = bb_atoms.coord
     res_names = bb_atoms.res_name
