@@ -10,14 +10,11 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 > Successor to [RADmetrics]
 
 ## Test Sample Proteins & Results (Basic Noise = 0.02Å)
-
 | **1. Standard Rigid Target**<br>Crambin (`1CRN`) | **2. Domain-Flexible Target**<br>Calmodulin (`1CLL`) | **3. Large Antibody**<br>Pembrolizumab (`5DK3`) |
 | :---: | :---: | :---: |
-| <img width="260" alt="1CRN_SUM" src="https://github.com" /> | <img width="260" alt="1CLL_SUM" src="https://github.com" /> | <img width="260" alt="5DK3_SUM" src="https://github.com" /> |
+| <img width="260" alt="1CRN_SUM-2" src="https://github.com" /> | <img width="260" alt="1CLL_SUM-2" src="https://github.com" /> | <img width="260" alt="5DK3_SUM-2" src="https://github.com" /> |
 | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `LT = 10°~20°` *(LT only)*<br>`Cutoff = 2.0Å` |
 | 🟢 Native · 🟠 GT · 🟣 LT | 🟢 Native · 🟠 GT · 🟣 LT | ⚪ Native · 🎨 LT *(Colored)* |
-
-
 
 ## Key Features
 - Zero-Overhead Pure Python Stack
