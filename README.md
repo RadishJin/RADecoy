@@ -11,8 +11,8 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 ___
 ### Test Sample Proteins & Results (Basic Noise = 0.02Å)
 1. **Standard Rigid Target**: Crambin - `1CRN` (GT = 1°, LT = 15°~30°, Cutoff = 2.0Å)
-<img width="400" height="305" alt="1CRN_OG-2" src="https://github.com/user-attachments/assets/2f0783cf-e2f2-4909-aef3-4bb25de91aba" />
-<img width="400" height="305" alt="1CRN_GT-2" src="https://github.com/user-attachments/assets/11ccb772-4de5-4e43-921e-1015c3931cd1" />
+<img width="400" height="305" alt="1CRN_OG-2" src="https://github.com/user-attachments/assets/2f0783cf-e2f2-4909-aef3-4bb25de91aba" /> <img width="400" height="305" alt="1CRN_GT-2" src="https://github.com/user-attachments/assets/11ccb772-4de5-4e43-921e-1015c3931cd1" />
+
 <img width="400" height="305" alt="1CRN_LT-2" src="https://github.com/user-attachments/assets/4b96197f-7332-4856-ab06-c82718d8cf37" />
 <img width="400" height="305" alt="1CRN_SUM-2" src="https://github.com/user-attachments/assets/79b2ebe9-d4d6-49ea-a1e1-e602768b3d54" />
 3. **Domain-Flexible Target**: Calmodulin - `1CLL` (GT = 1°, LT = 15°~30°, Cutoff = 2.0Å)
