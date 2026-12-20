@@ -30,33 +30,23 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 | **Pandas** | `3.0.5` |
 
 ## Architecture & Pipeline
-[User Inputs: PDB ID, σ, Mode (GT/LT)]
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │  RCSB PDB (.cif.gz)     │
-    └─────────────────────────┘
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │ Backbone Thermal Noise  │ ◄── Gaussian Noise (σ)
-    └─────────────────────────┘
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │ Segment-Aware Torsion   │ ◄── Peptide Planarity Lock (ω)
-    │ Rotation (GT / LT Mode) │ ◄── Rigid-Body Sidechain Sync
-    └─────────────────────────┘
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │  Steric Clash Filter    │ ◄── Reject / Resample
-    └─────────────────────────┘
-                 │
-                 ▼
-   [Output: Decoy (.cif.gz) + Metrics]
-
-
+```mermaid
+flowchart TD
+    A["User Inputs: PDB ID, σ, Mode (GT/LT)"] --> B["RCSB PDB (.cif.gz)"]
+    B --> C["Backbone Thermal Noise (σ)"]
+    C --> D["Segment-Aware Torsion Rotation"]
+    
+    subgraph Guardrails ["Biophysical Guardrails"]
+        direction LR
+        G1["Peptide Planarity Lock (ω)"]
+        G2["Rigid-Body Sidechain Sync"]
+    end
+    
+    D -.-> Guardrails
+    D --> E["Steric Clash Filter"]
+    E -->|Pass| F["Output: Decoy (.cif.gz) + Metrics"]
+    E -->|Reject| D
+```
 ### Test Sample Proteins & Results
 
 * **Standard Rigid Target**: `1CRN` (Crambin)
