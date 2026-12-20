@@ -1,9 +1,9 @@
-# R A D e c o y
+# RADecoy
 **LIGHT & FAST Decoy Generator Based on Protein Torsion Angles**
   
-`RADecoy` is a lightweight protein conformational decoy generator.
+`RADecoy` is a lightweight protein conformational decoy generator.  
 Designed for machine learning data augmentation and structural benchmarking.  
-It generates decoys without heavy molecular dynamics (MD) or force-field overhead.  
+It generates decoys without heavy molecular dynamics (MD) or force-field overhead.
   
 - **Author**: Mu Jin Kim (B.S. student @ Kyungpook National University, Department of Biotechnology)
 - **Contact**: radishj24@gmail.com
@@ -21,6 +21,8 @@ ___
 
 
 ---
+=======
+
 ## Key Features
 - Zero-Overhead Pure Python Stack
 - Biophysical Guardrails
@@ -31,15 +33,14 @@ ___
   - Global subtle Torsion (GT mode)
   - Local extreme Torsion (LT mode)
 
-
 ## Environment & Dependencies
 
 | Tool / Library | Version |
 | :--- | :--- |
-| **Python** | `3.11+` |
-| **Biotite** | `1.6.0` |
-| **NumPy** | `1.26.4` |
-| **Pandas** | `3.0.5` |
+| **Python** | `3.12+` |
+| **Biotite** | `2.0.0` |
+| **NumPy** | `2.5.5` |
+| **Pandas** | `3.1.2` |
 
 ## Architecture & Pipeline
 ```mermaid

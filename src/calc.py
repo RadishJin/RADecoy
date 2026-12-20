@@ -75,14 +75,17 @@ def noise_gaussian(atoms: AtomArray, bb_mask: np.ndarray, sigma: float = 0.02) -
 
     return pre
 
-def calc_metrics(ans: struc.AtomArray, decoy: struc.AtomArray) -> tuple[float, float, float]:
+def calc_metrics(ans: struc.AtomArray, decoy: struc.AtomArray, ca_mask: np.ndarray) -> tuple[float, float, float]:
+    ans_ca = ans[ca_mask] ; decoy_ca = decoy[ca_mask]
+    transform = struc.superimpose(ans, decoy)
+    fitted_decoy = transform.apply(decoy)
+    fitted_decoy_ca = transform.apply(decoy_ca)
 
-    rmsd = struc.rmspd(ans, decoy)
-    lddt = struc.lddt(ans, decoy)
+    rmsd = float(struc.rmsd(ans, fitted_decoy))
+    lddt = float(struc.lddt(ans, fitted_decoy))
 
-    sup_pos = struc.superimpose(ans, decoy)
-    n_range = np.arange(len(ans))
-    tm = struc.tm_score(ans, sup_pos[0], n_range, n_range)
+    n_range = np.arange(len(ans_ca))
+    tm = float(struc.tm_score(ans_ca, fitted_decoy_ca, n_range, n_range))
 
     return rmsd, lddt, tm
 
@@ -167,6 +170,7 @@ def check_steric_clash(atoms : AtomArray, cutoff: float = 2.0) -> None:
 
     chain_ids = heavy.chain_id
     res_ids = heavy.res_id
+    is_cys_sg = (heavy.res_name == 'CYS') & (heavy.atom_name == 'SG')
 
     for i in range(n_atoms):
         nbrs = neighbors[i]
@@ -177,6 +181,9 @@ def check_steric_clash(atoms : AtomArray, cutoff: float = 2.0) -> None:
         diff_chain = chain_ids[valid_j] != chain_ids[i]
         non_adjacent_res = np.abs(res_ids[valid_j] - res_ids[i]) >= 2
         clash_j = valid_j[diff_chain | non_adjacent_res]
+
+        if is_cys_sg[i] and clash_j.size > 0:
+            clash_j = clash_j[~is_cys_sg[clash_j]]
 
         if clash_j.size > 0:
             raise StericClashError('Not Biophysically Available Decoy')

@@ -82,5 +82,5 @@ class RADecoy:
         self.decoy = noise_gaussian(self.guide, self._bb_mask, self.basic_sigma)
 
     def metrics(self):
-        return calc_metrics(self.guide, self.decoy)
+        return calc_metrics(self.guide, self.decoy, self._ca_mask)
     
