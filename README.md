@@ -7,7 +7,7 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
   
 - **Author**: Mu Jin Kim (B.S. student @ Kyungpook National University, Department of Biotechnology)
 - **Contact**: radishj24@gmail.com
-> Successor to [RADmetrics]
+> Successor to RADmetrics
 
 
 ## Test Sample Proteins & Results (Basic Noise = 0.02Å)
