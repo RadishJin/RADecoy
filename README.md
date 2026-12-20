@@ -17,6 +17,11 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `LT = 10°~20°` *(LT only)*<br>`Cutoff = 2.0Å` |
 | 🟢 Native · 🟠 GT · 🟣 LT | 🟢 Native · 🟠 GT · 🟣 LT | ⚪ Native · 🎨 LT *(Colored)* |
 
+## Custom Variables
+ * **Basic Noise(default = 0.02Å)** : Erases floating-point coordinate fingerprints and imitates thermal perturbation.
+ * **GT sigma(default = 1°)** : Standard deviation of Gaussian torsion angle perturbation applied globally across the backbone.
+ * **LT Range of Degree(default = 15°~30°)** : Total cumulative torsion angle shifts applied locally at the selective hinge site.
+ * **Cutoff(default = 2.0Å)** : Minimal allowed inter-atomic distance between non-bonded heavy atoms.
 
 ## Key Features
 - Zero-Overhead Pure Python Stack
