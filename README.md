@@ -13,8 +13,10 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 
 | **1. Standard Rigid Target**<br>Crambin (`1CRN`) | **2. Domain-Flexible Target**<br>Calmodulin (`1CLL`) | **3. Large Antibody**<br>Pembrolizumab (`5DK3`) |
 | :---: | :---: | :---: |
-| <img width="260" alt="1CRN_SUM" src="https://github.com/user-attachments/assets/94c65b04-7373-47be-9998-4d29567abd8f" /> | <img width="260" alt="1CLL_SUM" src="https://github.com/user-attachments/assets/35d13842-7bba-4e47-b6ff-9048772b75bf" /> | <img width="260" alt="5DK3_SUM" src="https://github.com/user-attachments/assets/97a9f268-d9c6-4061-b926-e075bcf2d1c7" /> |
-| `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `LT = 10°~20°`<br>`Cutoff = 2.0Å` |
+| <img width="260" alt="1CRN_SUM" src="https://github.com" /> | <img width="260" alt="1CLL_SUM" src="https://github.com" /> | <img width="260" alt="5DK3_SUM" src="https://github.com" /> |
+| `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `LT = 10°~20°` *(LT only)*<br>`Cutoff = 2.0Å` |
+| 🟢 Native · 🟠 GT · 🟣 LT | 🟢 Native · 🟠 GT · 🟣 LT | ⚪ Native · 🎨 LT *(Colored)* |
+
 
 
 ## Key Features
