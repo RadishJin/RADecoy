@@ -9,12 +9,14 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 - **Contact**: radishj24@gmail.com
 > Successor to [RADmetrics]
 
+
 ## Test Sample Proteins & Results (Basic Noise = 0.02Å)
 | **1. Standard Rigid Target**<br>Crambin (`1CRN`) | **2. Domain-Flexible Target**<br>Calmodulin (`1CLL`) | **3. Large Antibody**<br>Pembrolizumab (`5DK3`) |
 | :---: | :---: | :---: |
 |<img width="400" height="305" alt="1CRN_SUM-2" src="https://github.com/user-attachments/assets/e9f96820-570f-4597-873e-06d727dfd05d" /> | <img width="400" height="305" alt="1CLL_SUM-2" src="https://github.com/user-attachments/assets/d0aa383f-017c-409d-aea4-d3bf9ee6d1c8" /> | <img width="400" height="305" alt="5DK3_SUM-2" src="https://github.com/user-attachments/assets/acc6359e-84ed-4b00-a16f-624fc54c468e" /> |
 | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `GT = 1°` · `LT = 15°~30°`<br>`Cutoff = 2.0Å` | `LT = 10°~20°` *(LT only)*<br>`Cutoff = 2.0Å` |
 | 🟢 Native · 🟠 GT · 🟣 LT | 🟢 Native · 🟠 GT · 🟣 LT | ⚪ Native · 🎨 LT *(Colored)* |
+
 
 ## Key Features
 - Zero-Overhead Pure Python Stack
@@ -26,6 +28,7 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
   - Global subtle Torsion (GT mode)
   - Local extreme Torsion (LT mode)
 
+
 ## Environment & Dependencies
 
 | Tool / Library | Version |
@@ -34,6 +37,7 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 | **Biotite** | `2.0.0` |
 | **NumPy** | `2.5.5` |
 | **Pandas** | `3.1.2` |
+
 
 ## Architecture & Pipeline
 ```mermaid
