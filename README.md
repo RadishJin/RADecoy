@@ -30,13 +30,31 @@ It generates decoys without heavy molecular dynamics (MD) or force-field overhea
 | **Pandas** | `3.0.5` |
 
 ## Architecture & Pipeline
-
-- User Inputs : Prot ID(PDB), σ(Basic Noise), ...
-- RCSB PDB (.cif.gz)
-- Backbone Thermal Noise(σ)
-- Segment-Aware Torsion Rotation (Global or Local)
-- Steric Clash Filter
-- Compressed mmCIF (.cif.gz) + 
+[User Inputs: PDB ID, σ, Mode (GT/LT)]
+                 │
+                 ▼
+    ┌─────────────────────────┐
+    │  RCSB PDB (.cif.gz)     │
+    └─────────────────────────┘
+                 │
+                 ▼
+    ┌─────────────────────────┐
+    │ Backbone Thermal Noise  │ ◄── Gaussian Noise (σ)
+    └─────────────────────────┘
+                 │
+                 ▼
+    ┌─────────────────────────┐
+    │ Segment-Aware Torsion   │ ◄── Peptide Planarity Lock (ω)
+    │ Rotation (GT / LT Mode) │ ◄── Rigid-Body Sidechain Sync
+    └─────────────────────────┘
+                 │
+                 ▼
+    ┌─────────────────────────┐
+    │  Steric Clash Filter    │ ◄── Reject / Resample
+    └─────────────────────────┘
+                 │
+                 ▼
+   [Output: Decoy (.cif.gz) + Metrics]
 
 
 ### Test Sample Proteins & Results

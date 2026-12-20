@@ -65,7 +65,7 @@ class RADecoy:
         self._align_chains()
         self._opt_decoy()
 
-    def local_torsion(self, )
+    # def local_torsion(self, )
 
 
 
