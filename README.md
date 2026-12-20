@@ -1,4 +1,4 @@
-# RADecoy
+# R A D e c o y
 **LIGHT & FAST Decoy Generator Based on Protein Torsion Angles**
   
 `RADecoy` is a lightweight protein conformational decoy generator.

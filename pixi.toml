@@ -8,8 +8,9 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
-python = "3.11.*"
-biotite = ">=1.6.0,<2"
+python = "3.12.*"
+biotite = "2.0.*"
 numpy = ">=2.3.5,<3"
 pandas = ">=3.0.6,<4"
 pytest = ">=9.1.1,<10"
+textual = ">=8.2.8,<9"
