@@ -44,7 +44,7 @@ jobs:
           --paths .
           --paths tui
           --collect-all textual
-          --collect-submodules biotite
+          --collect-all biotite
           --add-data "tui/styles.tcss${{ matrix.sep }}tui"
           tui/main.py
 
