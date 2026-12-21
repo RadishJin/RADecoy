@@ -1,6 +1,8 @@
 # RADecoy
 **LIGHT & FAST Decoy Generator Based on Protein Torsion Angles**
-  
+
+<img width="946" height="570" alt="Screenshot 2026-12-21 at 4 57 02 PM" src="https://github.com/user-attachments/assets/80473aad-2b64-49b6-9a01-a056a1bd5410" />
+
 `RADecoy` is a lightweight protein conformational decoy generator.  
 Designed for machine learning data augmentation and structural benchmarking.  
 It generates decoys without heavy molecular dynamics (MD) or force-field overhead.
