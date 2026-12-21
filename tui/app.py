@@ -19,6 +19,14 @@ from state import Session
 from theme import RADECOY_THEME
 from widgets import ArtView, Menu
 
+import os
+import sys
+
+def get_path(relative_path: str) -> str:
+    if hasattr(sys, "_MEIPASS"):
+        return os.path.join(sys._MEIPASS, relative_path)
+    return os.path.join(os.path.abspath("."), relative_path)
+
 MENU_PANELS = ("target", "generate", "send")
 BLOCKED_NOTE = {
     "target": "Choose the output folder first.",
@@ -48,7 +56,7 @@ class TooSmallScreen(Screen):
 
 
 class RADecoyApp(App):
-    CSS_PATH = "styles.tcss"
+    CSS_PATH = get_path("tui/styles.tcss") if hasattr(sys, "_MEIPASS") else "styles.tcss"
     TITLE = "RADecoy 1.0"
     BINDINGS = [Binding("ctrl+q", "request_quit", "Quit", priority=True)]
     ENABLE_COMMAND_PALETTE = False

@@ -1,0 +1,58 @@
+name: Build & Release RADecoy
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: RADecoy-Windows.exe
+            binary_path: dist/RADecoy.exe
+            sep: ";"
+          - os: macos-latest
+            artifact_name: RADecoy-macOS
+            binary_path: dist/RADecoy
+            sep: ":"
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Pixi
+        uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+
+      - name: Install PyInstaller
+        run: pixi add pyinstaller
+
+      - name: Build Textual TUI executable
+        run: >
+          pixi run pyinstaller
+          --onefile
+          --name RADecoy
+          --paths .
+          --paths tui
+          --collect-all textual
+          --collect-submodules biotite
+          --add-data "tui/styles.tcss${{ matrix.sep }}tui"
+          tui/main.py
+
+      - name: Rename binary for release
+        shell: bash
+        run: mv "${{ matrix.binary_path }}" "${{ matrix.artifact_name }}"
+
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact_name }}
