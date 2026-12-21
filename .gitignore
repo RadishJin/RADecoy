@@ -1,8 +1,4 @@
 # Dataset files
-raw_dataset/*
-!raw_dataset/.gitkeep
-result/*
-!result/.gitkeep
 .vscode
 
 # Byte-compiled / optimized / DLL files
